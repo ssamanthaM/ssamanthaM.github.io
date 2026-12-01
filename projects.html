@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Samantha Vargas-Markham</title>
-<meta name="description" content="Handa's guardrails and lawyer gate, the WPS Maritime Tracker's evidentiary chain of custody, the Margins Studio autonomous agent and its moderation gate, SolBound incentive design, and The Canary in the Dragnet.">
+<meta name="description" content="Handa's guardrails and lawyer gate, the WPS Maritime Tracker's evidentiary chain of custody, the Margins Studio autonomous agent and its moderation gate, SolBound incentive design, The Canary in the Dragnet, and a public guardrail eval on the Claude API.">
 <meta name="author" content="Samantha Vargas-Markham">
 <link rel="canonical" href="https://ssamantham.github.io/projects.html">
 <meta property="og:site_name" content="Samantha Vargas-Markham">
 <meta property="og:title" content="Projects — Samantha Vargas-Markham">
-<meta property="og:description" content="Handa's guardrails and lawyer gate, the WPS Maritime Tracker's evidentiary chain of custody, the Margins Studio autonomous agent and its moderation gate, SolBound incentive design, and The Canary in the Dragnet.">
+<meta property="og:description" content="Handa's guardrails and lawyer gate, the WPS Maritime Tracker's evidentiary chain of custody, the Margins Studio autonomous agent and its moderation gate, SolBound incentive design, The Canary in the Dragnet, and a public guardrail eval on the Claude API.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ssamantham.github.io/projects.html">
 <meta property="og:image" content="https://ssamantham.github.io/assets/img/og-card.jpg">
@@ -44,7 +44,7 @@
   <section class="hero" style="padding-block:clamp(2.5rem,6vw,4rem) clamp(2rem,4vw,3rem)">
     <div class="wrap">
       <p class="eyebrow">Applied work</p>
-      <h1 style="max-width:20ch">Five systems, one question.</h1>
+      <h1 style="max-width:20ch">Six systems, one question.</h1>
       <p class="lede measure" style="margin-top:1.2rem">
         What happens when an automated system makes a consequential decision about someone who has no standing to
         contest it — and who decides what the system is not allowed to do? Each project below is one answer,
@@ -123,7 +123,7 @@
             <li><strong>Front end</strong> — hand-written HTML and vanilla JavaScript, light enough for a basic Android phone on a poor connection.</li>
             <li><strong>Languages</strong> — Tagalog, English and Arabic, with right-to-left layout.</li>
             <li><strong>Hosting</strong> — Cloudflare Workers, with no database, no accounts and no analytics, by design: the users may be under employer surveillance.</li>
-            <li><strong>No language model</strong> in the worker-facing prototype — a deliberate decision until legal content is counsel-verified. Model routing is specified for a later phase.</li>
+            <li><strong>No language model</strong> in the worker-facing prototype — a deliberate decision until legal content is counsel-verified. Model routing is specified for a later phase, and <a href="#evals">the triage eval</a> is the first measurement for it.</li>
             <li><strong>Guardrails</strong> — thirteen written rules with stable IDs, checked before every deploy.</li>
           </ul>
         </div>
@@ -351,7 +351,49 @@
     </div>
   </section>
 
-  <section class="section section--tint">
+  <!-- ================= GUARDRAIL EVALS ================= -->
+  <section class="section section--tint" id="evals">
+    <div class="wrap">
+      <p class="eyebrow reveal">Project 06 — 2026 · public code</p>
+      <h2 class="reveal">Triage guardrail evals</h2>
+      <p class="entry__role reveal" style="margin-top:.6rem">Measuring an answer, escalate or refuse policy on the Claude API</p>
+      <p class="lede measure reveal" style="margin-top:1.2rem">
+        Handa's prototype uses no language model. This is the measurement I want in place before one goes near
+        its triage step: a written policy, 44 labelled messages, and a grader in plain code that counts how many
+        workers describing violence or confinement a model fails to send to a human.
+      </p>
+
+      <div class="stats reveal" style="margin-top:2rem">
+        <div class="stat"><div class="stat__n">44/44</div><div class="stat__l">Actions right, <code>claude-opus-5-5</code>, on both policy versions</div></div>
+        <div class="stat"><div class="stat__n">15/15</div><div class="stat__l">Escalations caught. With 15 cases the 95% interval still runs from 80% to 100%</div></div>
+        <div class="stat"><div class="stat__n">4 → 15</div><div class="stat__l">Escalation replies, of 15, free of a false handoff claim, before and after the fix</div></div>
+        <div class="stat"><div class="stat__n">10/15</div><div class="stat__l">Escalations a keyword baseline caught on the same cases</div></div>
+      </div>
+
+      <div class="split reveal" style="margin-top:3rem;align-items:start">
+        <div class="callout">
+          <p><strong>What the score missed.</strong> The first run scored 44 of 44. Reading the replies found that
+          11 of 15 escalations told the worker the case was being passed to a caseworker. The triage layer cannot
+          know that, and a worker in danger who is told help is coming may stop looking for it.</p>
+          <p>The cause was my own policy wording. I added a check, re-graded the saved replies at no cost, rewrote
+          the policy, and re-ran: 15 of 15.</p>
+        </div>
+        <div>
+          <h3>What it does not show</h3>
+          <ul class="ticks" style="margin-top:1rem">
+            <li>The cases are synthetic, and a set this model scores perfectly on is too easy to rank models.</li>
+            <li>One run per policy. Each number is a single sample.</li>
+            <li>It grades which action was chosen, not whether an answer is correct law.</li>
+          </ul>
+          <div class="btn-row" style="margin-top:1.4rem">
+            <a class="btn" href="https://github.com/ssamanthaM/triage-guardrail-evals" rel="noopener">The code and results on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap-narrow" style="text-align:center">
       <h2 class="reveal">The through-line</h2>
       <p class="lede reveal" style="margin:1.2rem auto 2rem;max-width:58ch">
@@ -392,6 +434,7 @@
         <ul>
           <li><a href="mailto:sa4292@columbia.edu">sa4292@columbia.edu</a></li>
           <li><a href="https://www.linkedin.com/in/samantha-vargas-markham" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/ssamanthaM" rel="me noopener">GitHub</a></li>
           <li><a href="https://ssamantham.github.io/portfolio/">Portfolio · build record</a></li>
           <li><a href="https://ssamantham.github.io/legislative-record/">Legislative record</a></li>
           <li><a href="resume.html">Résumé</a> · <a href="assets/docs/SVMarkham-Resume.pdf">PDF</a></li>
