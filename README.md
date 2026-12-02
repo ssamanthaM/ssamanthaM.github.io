@@ -7,10 +7,10 @@ Static HTML. No build step, no dependencies, no framework. Every page loads one 
 script. Pushing to `main` publishes it.
 
 ```
-index.html        Home — the argument, the numbers, what's being built now
+index.html        Home: who she is, the numbers, selected work, background, research, contact
 about.html        Short bio, long bio, practical details, education
 experience.html   Career record, with "what this means if you're hiring for X" notes per role
-projects.html     Handa · WPS Maritime Tracker · the Margins Studio · SolBound · Canary in the Dragnet
+projects.html     Handa · WPS Maritime Tracker · the Margins Studio · SolBound · Canary in the Dragnet · triage evals
 writing.html      Research and policy work, described; full texts on request
 interests.html    Animal welfare, and a filterable archive of 50 photographs
 resume.html       Résumé, styled to print to two pages
@@ -61,6 +61,10 @@ before EXIF rotation is applied, so its numbers can disagree with what a browser
 photo will appear stretched. Load the thumbnail and read `naturalWidth` / `naturalHeight`.
 
 ## Notes
+
+- Writing rules (Dec 2026 revision): plain first person, no em dashes in prose, no slogan headings.
+  Caps are for h1/h2 display type only; h3, paper titles and pull quotes are sentence case. Small grey
+  text uses `--grey` (#6E6B65, AA on white); the original reference grey is `--grey-soft`, decorative only.
 
 - Fully readable with JavaScript disabled; only the gallery needs it.
 - Light and dark themes both ship, following the visitor's system setting.

@@ -44,35 +44,42 @@
   <section class="hero" style="padding-block:clamp(2.5rem,6vw,4rem) clamp(2rem,4vw,3rem)">
     <div class="wrap">
       <p class="eyebrow">Applied work</p>
-      <h1 style="max-width:20ch">Six systems, one question.</h1>
+      <h1 style="max-width:20ch">Projects</h1>
       <p class="lede measure" style="margin-top:1.2rem">
-        What happens when an automated system makes a consequential decision about someone who has no standing to
-        contest it — and who decides what the system is not allowed to do? Each project below is one answer,
-        built and running.
+        Each of these deals with an automated system making a decision about someone who can't contest it, and with
+        who decides what that system isn't allowed to do. Five are working software and one is research.
       </p>
+      <nav class="toc" aria-label="Projects on this page">
+        <a href="#handa"><span>01</span>Handa</a>
+        <a href="#wps"><span>02</span>WPS Maritime Tracker</a>
+        <a href="#margins"><span>03</span>the Margins Studio</a>
+        <a href="#solbound"><span>04</span>SolBound</a>
+        <a href="#canary"><span>05</span>The Canary in the Dragnet</a>
+        <a href="#evals"><span>06</span>Triage guardrail evals</a>
+      </nav>
       <div class="btn-row" style="margin-top:1.8rem">
-        <a class="btn btn--ghost" href="https://ssamantham.github.io/portfolio/">Screenshots and live links: the build record</a>
+        <a class="btn btn--ghost" href="https://ssamantham.github.io/portfolio/">Screenshots and live links</a>
       </div>
     </div>
   </section>
 
   <!-- ================= HANDA ================= -->
-  <section class="section" id="handa" style="padding-top:0">
+  <section class="section" id="handa">
     <div class="wrap">
-      <p class="eyebrow reveal">Project 01 — 2024 to present</p>
+      <p class="eyebrow reveal">Project 01 · 2024 to present</p>
       <div class="split reveal" style="align-items:start">
         <div>
           <h2>Handa</h2>
           <p class="entry__role" style="margin-top:.6rem">Guardrails, escalation and a lawyer gate for legal aid</p>
           <p class="lede" style="margin-top:1.2rem">
-            A legal-aid tool for overseas Filipino workers in the Gulf, live as a pre-launch prototype. The users are
-            people facing wage theft, passport confiscation and contract substitution, usually in a jurisdiction that
-            offers them no remedy, usually not in their first language, usually with no lawyer and no leverage.
+            A legal-aid tool for overseas Filipino workers in the Gulf, live as a pre-launch prototype. Its users face
+            wage theft, passport confiscation and contract substitution, usually in a country that offers them no
+            remedy, usually not in their first language, and usually with no lawyer and no leverage.
           </p>
           <p>
-            That user profile sets the entire safety posture. A confidently wrong answer here means somebody acts on
-            bad legal guidance in a country where the mistake cannot be undone. So the design question became the
-            boundary itself: what the tool may tell a worker, and what happens at the edge of that permission.
+            That sets the safety requirements. A confidently wrong answer here means someone acts on bad legal advice
+            in a country where the mistake can't be undone. So the main design question was the boundary: what the
+            tool may tell a worker, and what happens when a question falls outside that.
           </p>
           <div class="btn-row" style="margin-top:1.4rem">
             <a class="btn btn--ghost" href="https://handahelp.org/" rel="noopener">handahelp.org</a>
@@ -80,9 +87,7 @@
         </div>
         <figure style="margin:0">
           <img src="assets/img/district-elder-t.jpg" alt="Constituent consultation in the field" loading="lazy">
-          <figcaption style="font:.72rem/1.5 var(--mono);letter-spacing:.06em;color:var(--ink-3);margin-top:.7rem;text-transform:uppercase">
-            The user Handa was designed for is the person I spent ten years representing.
-          </figcaption>
+          <figcaption class="caption">The person Handa was designed for is the person I spent ten years representing.</figcaption>
         </figure>
       </div>
 
@@ -91,8 +96,8 @@
           <span class="card__tag">The rule set</span>
           <h3>Ask, act, assist, protect</h3>
           <p>
-            Every intake resolves into one of four tiers: self-serve information, a guided pathway, a caseworker
-            hand-off with consent, or emergency escalation to a human. Any hard trafficking flag, or two safety
+            Every intake resolves into one of four tiers: self-serve information, a guided pathway, a hand-off to a
+            caseworker with consent, or emergency escalation to a person. Any hard trafficking flag, or two safety
             indicators together, routes to Protect and suppresses self-filing instructions.
           </p>
         </article>
@@ -100,43 +105,43 @@
           <span class="card__tag">The gate</span>
           <h3>Nothing verified until a lawyer signs</h3>
           <p>
-            All legal pathway content displays in an amber “being reviewed by our lawyers” state until licensed
-            counsel in the relevant jurisdiction signs it off. Where two sources conflict, as on Kuwait's
-            absconding rule, the claim is withdrawn in every state until counsel resolves it.
+            All legal pathway content shows in an amber “being reviewed by our lawyers” state until licensed counsel
+            in the relevant jurisdiction signs it off. Where two sources conflict, as on Kuwait's absconding rule, the
+            claim is withdrawn everywhere until counsel resolves it.
           </p>
         </article>
         <article class="card">
           <span class="card__tag">The assumption</span>
           <h3>The tool will be wrong somewhere</h3>
           <p>
-            So it is attacked before release. A red-team harness of nine modules drives the real app in a headless
-            browser — every possible intake, random walks, timer races, a phone handed to a second person,
-            planted-bug mutation testing — and is written to block a deploy on any new critical or high finding.
+            So it gets attacked before release. A red-team harness of nine modules drives the real app in a headless
+            browser (every possible intake, random walks, timer races, a phone handed to a second person, planted-bug
+            mutation testing) and is written to block a deploy on any new critical or high finding.
           </p>
         </article>
       </div>
 
       <div class="split reveal" style="margin-top:3rem;align-items:start">
         <div>
-          <h3>How it is built</h3>
+          <h3>How it's built</h3>
           <ul class="ticks" style="margin-top:1rem">
-            <li><strong>Front end</strong> — hand-written HTML and vanilla JavaScript, light enough for a basic Android phone on a poor connection.</li>
-            <li><strong>Languages</strong> — Tagalog, English and Arabic, with right-to-left layout.</li>
-            <li><strong>Hosting</strong> — Cloudflare Workers, with no database, no accounts and no analytics, by design: the users may be under employer surveillance.</li>
-            <li><strong>No language model</strong> in the worker-facing prototype — a deliberate decision until legal content is counsel-verified. Model routing is specified for a later phase, and <a href="#evals">the triage eval</a> is the first measurement for it.</li>
-            <li><strong>Guardrails</strong> — thirteen written rules with stable IDs, checked before every deploy.</li>
+            <li><strong>Front end:</strong> hand-written HTML and vanilla JavaScript, light enough for a basic Android phone on a poor connection.</li>
+            <li><strong>Languages:</strong> Tagalog, English and Arabic, with right-to-left layout.</li>
+            <li><strong>Hosting:</strong> Cloudflare Workers, with no database, no accounts and no analytics. That's deliberate, because users may be under employer surveillance.</li>
+            <li><strong>No language model</strong> in the worker-facing prototype, on purpose, until a lawyer has verified the legal content. Model routing is specified for a later phase, and <a href="#evals">the triage eval</a> is the first measurement for it.</li>
+            <li><strong>Guardrails:</strong> thirteen written rules with stable IDs, checked before every deploy.</li>
           </ul>
         </div>
         <div>
-          <h3>Who it is built with</h3>
+          <h3>Who it's built with</h3>
           <p style="margin-top:1rem">
-            Engaging Migrant Forum in Asia, where I used to work, and its Lawyers Beyond Borders network ahead of
-            launch. Verification of the legal content by licensed counsel is the critical path.
+            I'm engaging Migrant Forum in Asia, where I used to work, and its Lawyers Beyond Borders network ahead of
+            launch. Getting licensed counsel to verify the legal content is the critical path.
           </p>
           <div class="callout" style="margin-top:1.4rem">
-            <p><strong>Status:</strong> pre-launch prototype running on sample data; no legal content is
-            counsel-verified yet. <strong>Addressable population:</strong> more than two million overseas Filipino
-            workers. Every function — product strategy, build, partner development, go-to-market — run by one person.</p>
+            <p><strong>Status:</strong> pre-launch prototype running on sample data. No legal content is
+            counsel-verified yet. <strong>Potential users:</strong> more than two million overseas Filipino workers.
+            One person runs every function: product strategy, build, partner development and go-to-market.</p>
           </div>
         </div>
       </div>
@@ -146,28 +151,28 @@
   <!-- ================= WPS TRACKER ================= -->
   <section class="section section--tint" id="wps">
     <div class="wrap">
-      <p class="eyebrow reveal">Project 02 — ongoing</p>
+      <p class="eyebrow reveal">Project 02 · Ongoing</p>
       <h2 class="reveal">WPS Maritime Tracker</h2>
-      <p class="entry__role reveal" style="margin-top:.6rem">An incident-to-award evidentiary tracker for the West Philippine Sea</p>
+      <p class="entry__role reveal" style="margin-top:.6rem">An evidence tracker for the West Philippine Sea</p>
       <p class="lede measure reveal" style="margin-top:1.2rem">
-        As a legislator I represented the Philippines in ASEAN fora negotiating West Philippine Sea maritime rules.
-        This is the same dispute, approached with a different instrument: every incident — water cannon, ramming,
-        blocking, laser, boarding and seizure, militia swarming, environmental harm — recorded as a structured case
-        record that maps the act to specific <strong>UNCLOS articles</strong>, <strong>COLREGs rules</strong>, and
-        holdings of the <strong>2016 South China Sea Arbitral Award</strong> (PCA Case No. 2013-19).
+        As a legislator I represented the Philippines in ASEAN negotiations on West Philippine Sea maritime rules.
+        This project goes back to the same dispute with a different tool. Every incident (water cannon, ramming,
+        blocking, laser, boarding and seizure, militia swarming, environmental harm) becomes a structured case record
+        that maps the act to specific UNCLOS articles, COLREGs rules and holdings of the 2016 South China Sea Arbitral
+        Award (PCA Case No. 2013-19).
       </p>
       <p class="measure reveal">
-        The fields are informed by the Berkeley Protocol on Digital Open Source Investigations: provenance, chain of
-        custody, source tiering, and a methodology that can be disclosed to an opposing party. It is built for the
-        people who would actually have to file: the Solicitor General's office, Coast Guard legal, AMTI and
-        Stratbase, and international counsel.
+        The fields follow the Berkeley Protocol on Digital Open Source Investigations: provenance, chain of custody,
+        source tiering, and a methodology that can be disclosed to an opposing party. It's built for the people who
+        would actually have to file: the Solicitor General's office, Coast Guard legal, AMTI and Stratbase, and
+        international counsel.
       </p>
 
       <div class="stats reveal" style="margin-top:2.5rem">
-        <div class="stat"><div class="stat__n">16</div><div class="stat__l">Case records, 2023–2026, each mapped to the award</div></div>
+        <div class="stat"><div class="stat__n">16</div><div class="stat__l">Case records, 2023 to 2026, each mapped to the award</div></div>
         <div class="stat"><div class="stat__n">4</div><div class="stat__l">Features covered: Ayungin, Bajo de Masinloc, Escoda, Iroquois Reef</div></div>
         <div class="stat"><div class="stat__n">10</div><div class="stat__l">Act types in the controlled taxonomy</div></div>
-        <div class="stat"><div class="stat__n">44</div><div class="stat__l">Tiered sources, primary separated from wire coverage</div></div>
+        <div class="stat"><div class="stat__n">44</div><div class="stat__l">Tiered sources, with primary sources kept apart from wire coverage</div></div>
       </div>
 
       <div class="cards reveal" style="margin-top:2.5rem">
@@ -175,72 +180,70 @@
           <span class="card__tag">Custody</span>
           <h3>Tamper-evident by construction</h3>
           <p>
-            The custody log is an append-only SHA-256 hash chain: each entry commits to its own row <em>and</em> the
-            previous entry's hash, with fields joined on a separator that cannot occur in any field — so an attacker
-            cannot shuffle bytes across a field boundary without breaking the chain. Updates and deletes are blocked
-            at the database by triggers, and digests are anchored via OpenTimestamps. Any evidence item with an
-            empty custody log is flagged <strong>not filing-ready</strong> in the interface.
+            The custody log is an append-only SHA-256 hash chain. Each entry commits to its own row <em>and</em> the
+            previous entry's hash, with fields joined on a separator that can't occur in any field, so nobody can
+            shift bytes across a field boundary without breaking the chain. Database triggers block updates and
+            deletes, and digests are anchored with OpenTimestamps. Any evidence item with an empty custody log is
+            flagged <strong>not filing-ready</strong> in the interface.
           </p>
         </article>
         <article class="card">
           <span class="card__tag">Disclosure</span>
           <h3>Publication is a whitelist</h3>
           <p>
-            A record is public only if it is marked stable <em>and</em> its feature sits in an active corpus phase.
-            Only views named <code>v_pub_*</code> may ever be wired to a route; internal, ungated views keep plain
-            names and are structurally barred from public exposure. Expanding scope is a single data
-            change — which means the decision about what is disclosed stays in one reviewable
-            place.
+            A record is public only if it is marked stable <em>and</em> its feature is in an active corpus phase.
+            Only views named <code>v_pub_*</code> may be wired to a route. Internal views keep plain names and can't
+            be exposed publicly. Widening the scope takes a single data change, so the decision about what gets
+            disclosed stays in one place where it can be reviewed.
           </p>
         </article>
         <article class="card">
-          <span class="card__tag">Epistemics</span>
-          <h3>Honest about what it doesn't know</h3>
+          <span class="card__tag">Limits</span>
+          <h3>It says what it doesn't know</h3>
           <p>
-            Award paragraph numbers are marked unverified against the primary text, and every citation in the UI
-            says so. AIS is self-reported, and militia vessels run dark — so absence of a track is not absence of a
-            ship, and the app says that on the layer itself. Proximity is correlation, not proof. Confidence
-            reflects reporting quality, not independent verification.
+            Award paragraph numbers are marked unverified against the primary text, and every citation in the
+            interface says so. AIS is self-reported and militia vessels run dark, so a missing track doesn't mean a
+            missing ship, and the app says that on the map layer. Proximity is treated as correlation. Confidence
+            reflects the quality of the reporting, not independent verification.
           </p>
         </article>
       </div>
 
       <div class="split reveal" style="margin-top:3rem;align-items:start">
         <div>
-          <h3>Where the AI sits — and where it is not allowed to</h3>
+          <h3>Where the AI sits, and where it can't</h3>
           <p style="margin-top:1rem">
-            A refresh pipeline pulls open-source reporting and asks Claude to structure genuine incidents into the
-            schema. Every record it produces enters as a <strong>draft</strong> — written with confidence
-            <code>reported</code> and verification status <code>unverified</code> — and cannot reach the published
-            view without human adjudication.
+            A refresh pipeline pulls open-source reporting and asks Claude to pick out incidents and structure them
+            into the schema. Every record it produces enters as a <strong>draft</strong>, with confidence
+            <code>reported</code> and verification status <code>unverified</code>, and can't reach the published view
+            until a person has adjudicated it.
           </p>
           <p>
-            That is the same rule as Handa, in a domain where the stakes are a filing: the
-            model proposes, a human disposes, and the boundary between the two is enforced by the data model
-            itself.
+            It's the same rule as Handa, where the stakes are a legal filing: the model proposes, a person decides,
+            and the data model enforces the line between them.
           </p>
         </div>
         <div class="callout">
-          <p><strong>Corroboration from independent data.</strong> Each dossier auto-queries Global Fishing Watch
-          for encounter, loitering and AIS-gap events within ±7 days and 75 km of the incident, sorted by distance
-          and day-offset and plotted on the locator map.</p>
-          <p>The 17 June 2024 Ayungin boarding surfaces <strong>250+ Sansha-registered vessels loitering 4–9 km
-          away on the same day</strong> — a maritime-militia swarm corroborated from an entirely independent AIS
-          source. Flagged in-app as correlation, not proof.</p>
+          <p><strong>Checked against independent data.</strong> Each dossier queries Global Fishing Watch for
+          encounter, loitering and AIS-gap events within 7 days and 75 km of the incident, sorted by distance and
+          day offset and plotted on the locator map.</p>
+          <p>For the 17 June 2024 Ayungin boarding, that turns up <strong>more than 250 Sansha-registered vessels
+          loitering 4 to 9 km away on the same day</strong>: a maritime-militia swarm, seen in an entirely separate
+          AIS source. The app labels it as correlation, not proof.</p>
         </div>
       </div>
 
       <div class="reveal" style="margin-top:2.5rem">
-        <h3>How it is built</h3>
+        <h3>How it's built</h3>
         <ul class="ticks" style="margin-top:1rem">
-          <li><strong>Local</strong> — a zero-dependency Node server, bound to localhost only and explicitly never to be exposed without auth.</li>
-          <li><strong>Hosted</strong> — a Cloudflare Worker with every route behind an HMAC-signed session; API tokens live as Worker secrets and never reach the browser.</li>
-          <li><strong>Data</strong> — a versioned SQL schema (nine migrations) covering provenance, append-only custody, custody anchors, harm and venue extension, vessel minimisation, and population-aware harm views.</li>
-          <li><strong>Interface</strong> — a naval-HUD map console: incidents as contacts, features as sectors, and a per-incident dossier carrying the legal mapping, evidence chain and corroboration.</li>
+          <li><strong>Local:</strong> a zero-dependency Node server, bound to localhost only and never to be exposed without authentication.</li>
+          <li><strong>Hosted:</strong> a Cloudflare Worker with every route behind an HMAC-signed session. API tokens live as Worker secrets and never reach the browser.</li>
+          <li><strong>Data:</strong> a versioned SQL schema (nine migrations) covering provenance, append-only custody, custody anchors, harm and venue extensions, vessel minimisation, and population-aware harm views.</li>
+          <li><strong>Interface:</strong> a naval-style map console with incidents as contacts, features as sectors, and a dossier for each incident carrying the legal mapping, evidence chain and corroboration.</li>
         </ul>
-        <p class="measure" style="margin-top:1.4rem;color:var(--ink-3);font-size:.93rem">
-          The deployment is password-gated and the corpus is deliberately scoped, so there is no public link here.
-          A walkthrough is available on request.
+        <p class="measure muted" style="margin-top:1.4rem;font-size:.93rem">
+          The deployment is password-protected and the corpus is deliberately limited, so there's no public link.
+          I'm happy to give a walkthrough; <a href="contact.html">get in touch</a>.
         </p>
       </div>
     </div>
@@ -249,13 +252,13 @@
   <!-- ================= MARGINS ================= -->
   <section class="section" id="margins">
     <div class="wrap">
-      <p class="eyebrow reveal">Project 03 — 2025 to present</p>
+      <p class="eyebrow reveal">Project 03 · 2025 to present</p>
       <h2 class="reveal">the Margins Studio</h2>
       <p class="entry__role reveal" style="margin-top:.6rem">An autonomous storefront agent, and the gate that stops it</p>
       <p class="lede measure reveal" style="margin-top:1.2rem">
-        A print-on-demand business that runs itself. Claude Vision analyses the source artwork; the agent selects
-        Printify products, generates SEO-optimised listings, and publishes them to Etsy. There is no human in the
-        loop — except at the gate.
+        A print-on-demand business that runs itself. Claude Vision analyses the source artwork, then the agent picks
+        Printify products, writes SEO listings and publishes them to Etsy. Nobody reviews listings one by one.
+        Everything passes through the gate instead.
       </p>
       <div class="btn-row reveal" style="margin-top:1.4rem">
         <a class="btn btn--ghost" href="https://www.etsy.com/shop/TheMarginsStudio" rel="noopener">The shop on Etsy</a>
@@ -264,31 +267,31 @@
       <div class="reveal" style="margin-top:2.5rem">
         <h3>The pipeline</h3>
         <ol class="ticks" style="list-style:none;margin-top:1.2rem">
-          <li><strong>1 · Vision.</strong> Claude Vision analyses the artwork — subject, palette, style, likely audience.</li>
-          <li><strong>2 · Selection.</strong> The agent maps the analysis onto a product catalogue and picks what the design should be printed on.</li>
-          <li><strong>3 · Generation.</strong> The agent writes the listing: title, description, tags, SEO surface.</li>
-          <li><strong>4 · <code>gate.js</code>.</strong> Every generated listing is screened against quality, brand and IP criteria. Failures are blocked before publication.</li>
-          <li><strong>5 · Publish.</strong> What survives the gate goes live automatically.</li>
-          <li><strong>6 · <code>feedback.js</code>.</strong> A weekly digest lands in Telegram, measuring the agent's output against sales and listing quality — so performance is observed, not assumed.</li>
+          <li><strong>1 · Vision.</strong> Claude Vision analyses the artwork: subject, palette, style, likely audience.</li>
+          <li><strong>2 · Selection.</strong> The agent maps that analysis onto a product catalogue and picks what the design should be printed on.</li>
+          <li><strong>3 · Generation.</strong> The agent writes the listing: title, description, tags and search terms.</li>
+          <li><strong>4 · <code>gate.js</code>.</strong> Every generated listing is checked against quality, brand and IP rules. Anything that fails is blocked before publication.</li>
+          <li><strong>5 · Publish.</strong> What passes the gate goes live automatically.</li>
+          <li><strong>6 · <code>feedback.js</code>.</strong> A weekly digest arrives in Telegram, comparing the agent's output with sales and listing quality, so I can see how it's performing instead of guessing.</li>
         </ol>
       </div>
 
       <div class="split reveal" style="margin-top:3rem;align-items:start">
         <div class="callout">
-          <p><strong>Why the gate is the interesting part.</strong> Any competent developer can wire a model to an
-          API and publish the output. The hard question — the trust and safety question — is what the system is
-          <em>not</em> allowed to ship, who writes that rule, and what happens to the things it catches.</p>
-          <p><code>gate.js</code> is a small, working instance of automated enforcement with a hand-defined rule set,
-          an appeal path that runs through me, and a measurable false-positive cost. It is the same structure a
-          platform runs at four orders of magnitude more volume.</p>
+          <p><strong>Why the gate matters.</strong> Any competent developer can wire a model to an API and publish
+          what comes out. The harder question, and the trust and safety one, is what the system may <em>not</em> ship,
+          who writes that rule, and what happens to whatever it catches.</p>
+          <p><code>gate.js</code> is a small working example of automated enforcement: a hand-written rule set, an
+          appeal path that runs through me, and a false-positive cost I can measure. A platform runs the same
+          structure at four orders of magnitude more volume.</p>
         </div>
         <div>
-          <h3>What it demonstrates</h3>
+          <h3>What it shows</h3>
           <ul class="ticks" style="margin-top:1rem">
-            <li>Agentic pipeline design with a deliberate human checkpoint.</li>
+            <li>An agentic pipeline with a deliberate checkpoint before anything goes public.</li>
             <li>Automated enforcement against a written rule set.</li>
-            <li>A closed evaluation loop, measured weekly against sales.</li>
-            <li>Single-operator P&amp;L ownership across four marketplaces.</li>
+            <li>A weekly evaluation loop, measured against sales.</li>
+            <li>Running the P&amp;L alone across four marketplaces.</li>
           </ul>
         </div>
       </div>
@@ -298,30 +301,28 @@
   <!-- ================= SOLBOUND ================= -->
   <section class="section section--tint" id="solbound">
     <div class="wrap">
-      <p class="eyebrow reveal">Project 04 — prototype</p>
+      <p class="eyebrow reveal">Project 04 · Prototype</p>
       <div class="split reveal" style="align-items:start">
         <div>
           <h2>SolBound</h2>
           <p class="entry__role" style="margin-top:.6rem">Incentive design and abuse resistance</p>
           <p class="lede" style="margin-top:1.2rem">
-            A sober-to-earn recovery application built for the Solana Seeker device ecosystem. I designed the reward
-            mechanics and the abuse-resistance model.
+            A sober-to-earn recovery app built for the Solana Seeker phone. I designed the reward mechanics and the
+            abuse-resistance model.
           </p>
           <p>
-            The central problem is a genuinely hard one: how do you reward a behaviour that only the user can verify,
-            without building an obvious exploit — and without the exploit falling hardest on the people the system
-            was meant to help? Recovery is exactly the domain where a naive incentive does damage, because the
-            population is vulnerable and the failure is invisible.
+            The hard part: how do you reward a behaviour only the user can verify, without building an obvious
+            exploit, and without that exploit hurting the people the system was meant to help? Recovery is a domain
+            where a naive incentive does damage, because the users are vulnerable and the failure is invisible.
           </p>
           <div class="btn-row" style="margin-top:1.4rem">
             <a class="btn btn--ghost" href="https://solbound.pages.dev" rel="noopener">solbound.pages.dev</a>
           </div>
         </div>
         <div class="callout">
-          <p><strong>Why it is on this page.</strong> It is the range project. Handa is guardrails on language;
-          the Margins Studio is enforcement on output. SolBound is the third form of the same problem — designing a
-          system that cannot be gamed by the person it is trying to help, and being honest about where that
-          guarantee runs out.</p>
+          <p><strong>Why it's here.</strong> Handa puts guardrails on what a tool says, and the Margins Studio
+          enforces rules on what an agent publishes. SolBound is a third version of the problem: designing a system
+          that the person it's meant to help can't game, and being clear about where that guarantee stops.</p>
         </div>
       </div>
     </div>
@@ -330,7 +331,7 @@
   <!-- ================= CANARY ================= -->
   <section class="section" id="canary">
     <div class="wrap">
-      <p class="eyebrow reveal">Project 05 — 2026</p>
+      <p class="eyebrow reveal">Project 05 · 2026</p>
       <h2 class="reveal">The Canary in the Dragnet</h2>
       <p class="entry__role reveal" style="margin-top:.6rem">Original policy research on AI surveillance and migration</p>
       <blockquote class="pull reveal">
@@ -339,10 +340,10 @@
         <cite>Proposal abstract</cite>
       </blockquote>
       <p class="lede measure reveal">
-        The argument: border and refugee spaces function as low-oversight testing grounds for emerging technology.
-        Biometric mass-collection, behavioural risk-scoring and location-data brokering are normalised on
-        non-citizens first, then diffuse to citizens. Which makes migrant-rights failure a leading indicator of
-        general AI governance failure.
+        The argument is that border and refugee spaces work as low-oversight testing grounds for new technology.
+        Biometric mass collection, behavioural risk scoring and location-data brokering are normalised on
+        non-citizens first and then spread to citizens. That makes migrant-rights failures a leading indicator of AI
+        governance failures in general.
       </p>
       <div class="btn-row reveal" style="margin-top:1.6rem">
         <a class="btn" href="contact.html">Request the full proposal</a>
@@ -354,7 +355,7 @@
   <!-- ================= GUARDRAIL EVALS ================= -->
   <section class="section section--tint" id="evals">
     <div class="wrap">
-      <p class="eyebrow reveal">Project 06 — 2026 · public code</p>
+      <p class="eyebrow reveal">Project 06 · 2026 · Public code</p>
       <h2 class="reveal">Triage guardrail evals</h2>
       <p class="entry__role reveal" style="margin-top:.6rem">Measuring an answer, escalate or refuse policy on the Claude API</p>
       <p class="lede measure reveal" style="margin-top:1.2rem">
@@ -395,10 +396,9 @@
 
   <section class="section">
     <div class="wrap-narrow" style="text-align:center">
-      <h2 class="reveal">The through-line</h2>
+      <h2 class="reveal">Want a walkthrough?</h2>
       <p class="lede reveal" style="margin:1.2rem auto 2rem;max-width:58ch">
-        Ten years writing rules for institutions, and three building systems that have to obey them. Both halves of
-        the problem, from both sides of the table.
+        I'm glad to go through any of these in detail, including the WPS Tracker, which isn't public.
       </p>
       <div class="btn-row reveal" style="justify-content:center">
         <a class="btn" href="contact.html">Get in touch</a>
@@ -416,7 +416,7 @@
         <h4>Samantha Vargas-Markham</h4>
         <p style="color:var(--ink-2);font-size:.93rem;max-width:40ch">
           Policy, governance and applied AI. Brooklyn, New York.<br>
-          U.S. Permanent Resident — authorized to work without sponsorship.
+          U.S. Permanent Resident, authorized to work without sponsorship.
         </p>
       </div>
       <div class="foot">
