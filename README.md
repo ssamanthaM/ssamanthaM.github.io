@@ -63,8 +63,11 @@ photo will appear stretched. Load the thumbnail and read `naturalWidth` / `natur
 ## Notes
 
 - Writing rules (Dec 2026 revision): plain first person, no em dashes in prose, no slogan headings.
-  Caps are for h1/h2 display type only; h3, paper titles and pull quotes are sentence case. Small grey
-  text uses `--grey` (#6E6B65, AA on white); the original reference grey is `--grey-soft`, decorative only.
+- Design (Dec 2026, editorial): serif headings in sentence case (system Iowan Old Style / Palatino /
+  Georgia, no web fonts), sans body text, warm off-white paper `--paper` #FBFAF7, ink #16181D and one
+  navy accent `--accent` #1E3A5F (light blue #A9C4E8 in dark mode). Cards, buttons and the Contact
+  button in the nav all use the accent. The earlier all-caps black-and-white "Fieldtone" stylesheet is
+  in git history at commit 204c694 if it is ever wanted back.
 
 - Fully readable with JavaScript disabled; only the gallery needs it.
 - Light and dark themes both ship, following the visitor's system setting.
